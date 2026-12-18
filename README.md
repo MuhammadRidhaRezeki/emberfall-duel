@@ -1,5 +1,11 @@
 # Emberfall Duel — Cards of the Four Lanterns
 
+[![make.fun · best-card-game-20261218-0000](https://make.fun/badge/best-card-game-20261218-0000.svg)](https://make.fun/bounty/best-card-game-20261218-0000?utm_source=github&utm_medium=readme&utm_campaign=best-card-game-20261218-0000)
+[![rank](https://make.fun/badge/best-card-game-20261218-0000/MuhammadRidhaRezeki/emberfall-duel/rank.svg)](https://make.fun/bounty/best-card-game-20261218-0000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-card-game-20261218-0000)
+[![reward](https://make.fun/badge/best-card-game-20261218-0000/MuhammadRidhaRezeki/emberfall-duel/reward.svg)](https://make.fun/bounty/best-card-game-20261218-0000?utm_source=github&utm_medium=readme&utm_campaign=best-card-game-20261218-0000)
+
+Entered in the [make.fun best card game bounty](https://make.fun/bounty/best-card-game-20261218-0000).
+
 A complete, original card duel that runs offline in a desktop browser.
 You are the lantern-bearer; the Warden holds the last lantern. Bring his
 life from 24 to 0 before he snuffs yours.
