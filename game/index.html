@@ -8,78 +8,122 @@
 </head>
 <body>
 <div id="stage" aria-label="Emberfall Duel card game">
-  <div id="table-glow"></div>
+  <canvas id="particles" width="1280" height="720"></canvas>
+  <div id="vignette"></div>
 
-  <!-- Opponent bar -->
+  <!-- Warden bar: portrait, life, statuses, campaign ladder, intent -->
   <header id="warden-bar" class="bar">
-    <div class="portrait warden-portrait"><span class="lantern">✦</span></div>
+    <div id="warden-portrait" class="portrait"></div>
     <div class="bar-info">
-      <div class="bar-name">THE WARDEN <span class="bar-sub">keeper of the last lantern</span></div>
+      <div class="bar-name"><span id="warden-name">THE WARDEN</span> <span id="warden-title" class="bar-sub"></span></div>
       <div class="life-track"><div id="warden-life-fill" class="life-fill enemy"></div>
-        <span id="warden-life-text" class="life-text">24 / 24</span></div>
+        <span id="warden-life-text" class="life-text">♥ 26 / 26</span></div>
+      <div id="warden-status" class="status-row"></div>
     </div>
-    <div id="warden-shield" class="shield-badge hidden">🛡 <b>0</b></div>
-    <div class="deck-count" title="Warden deck">🂠 <span id="warden-deck">18</span></div>
+    <div id="ladder" title="Campaign: five Wardens of the Emberfall road"></div>
+    <div class="pile-counts">
+      <div title="Warden deck">🂠 <b id="warden-deck">13</b></div>
+      <div title="Warden discard">♻ <b id="warden-discard">0</b></div>
+    </div>
     <div id="intent-panel">
-      <div class="intent-label">⚠ WARDEN INTENDS</div>
-      <div id="intent-card"></div>
-      <div id="intent-note">Guard to block it</div>
+      <div class="intent-label">⚠ WARDEN INTENDS — in this order</div>
+      <div id="intent-seq"></div>
+      <div id="intent-note"></div>
     </div>
   </header>
 
-  <div id="warden-hand" class="hand-row"></div>
+  <div id="warden-hand" class="hand-row backs"></div>
 
-  <!-- Centre of the table -->
+  <!-- Centre of the table: event log, played cards, combo banner -->
   <div id="centre">
-    <div id="turn-banner">TURN 1 — YOUR MOVE</div>
-    <div id="played-slot"></div>
+    <div id="log-panel"><div class="log-title">DUEL LOG</div><div id="log-lines"></div></div>
+    <div id="played-area">
+      <div class="played-slot-wrap"><div class="slot-label">WARDEN PLAYED</div><div id="warden-played" class="played-slot"></div></div>
+      <div id="turn-banner">TURN 1 — YOUR MOVE</div>
+      <div class="played-slot-wrap"><div class="slot-label">YOU PLAYED</div><div id="player-played" class="played-slot"></div></div>
+    </div>
+    <div id="relic-panel"><div class="log-title">RELICS</div><div id="relic-row"></div>
+      <div id="score-box">SCORE <b id="score-value">0</b></div></div>
     <div id="combo-banner" class="hidden"></div>
     <div id="floaters"></div>
   </div>
 
+  <div id="coach"></div>
+
   <!-- Player bar -->
   <footer id="player-bar" class="bar">
-    <div class="portrait player-portrait"><span class="lantern">▲</span></div>
+    <div id="player-portrait" class="portrait"></div>
     <div class="bar-info">
       <div class="bar-name">YOU <span class="bar-sub">the lantern-bearer</span></div>
       <div class="life-track"><div id="player-life-fill" class="life-fill hero"></div>
-        <span id="player-life-text" class="life-text">24 / 24</span></div>
+        <span id="player-life-text" class="life-text">♥ 30 / 30</span></div>
+      <div id="player-status" class="status-row"></div>
     </div>
-    <div id="player-shield" class="shield-badge hidden">🛡 <b>0</b></div>
     <div id="energy-box">
       <div class="energy-label">ENERGY</div>
       <div id="energy-pips"></div>
     </div>
-    <div class="deck-count" title="Your deck">🂠 <span id="player-deck">18</span></div>
+    <div class="pile-counts">
+      <div title="Your deck">🂠 <b id="player-deck">15</b></div>
+      <div title="Your discard">♻ <b id="player-discard">0</b></div>
+    </div>
+    <button id="help-btn" title="How to play (H)">? HELP</button>
+    <button id="mute-btn" title="Sound on/off (M)">🔊</button>
     <button id="end-turn">END TURN ⏎</button>
   </footer>
 
   <div id="player-hand" class="hand-row"></div>
-  <div id="hint">Click a card (or press 1–5) to play it · Space ends your turn · Two cards of one lantern = SURGE +2 damage</div>
 
-  <!-- Title / help overlay -->
+  <!-- Title overlay: ladder, difficulty, how to play -->
   <div id="title-screen" class="overlay">
     <div class="title-lanterns"><span class="t-ember">▲</span><span class="t-tide">●</span><span class="t-thorn">◆</span><span class="t-gale">✦</span></div>
-    <h1>EMBERFALL<br>DUEL</h1>
-    <p class="tagline">Cards of the Four Lanterns — outplay the Warden, snuff his light.</p>
-    <div id="title-fan"></div>
+    <h1>EMBERFALL DUEL</h1>
+    <p class="tagline">Cards of the Four Lanterns — climb the road, outplay five Wardens, light the last lantern.</p>
+    <div id="title-ladder"></div>
     <div class="howto">
-      <div><b>1 · STRIKE</b><span>Spend energy to hit the Warden. Bring his life 34 → 0 before yours (24) runs out.</span></div>
-      <div><b>2 · READ HIM</b><span>His next card is shown face-up. Play GUARD to block it.</span></div>
-      <div><b>3 · SURGE</b><span>Two cards of one lantern in a turn: +2 damage. Three: KINDLED +6 and draw.</span></div>
+      <div><b>1 · STRIKE &amp; GUARD</b><span>Spend energy on cards. Bring each Warden's life to 0 before yours runs out.</span></div>
+      <div><b>2 · READ THE INTENT</b><span>The Warden's whole reply is face-up, in order. Guard the strikes, punish the tricks.</span></div>
+      <div><b>3 · SURGE &amp; DRAFT</b><span>Two cards of one lantern = SURGE, three = KINDLED. Win, then draft a card or relic.</span></div>
     </div>
-    <button id="start-btn">▶ &nbsp;START THE DUEL</button>
-    <p class="keys">Mouse or keys 1–5 to play · Space = end turn · R = restart</p>
+    <div id="difficulty-row" role="radiogroup" aria-label="Difficulty"></div>
+    <button id="start-btn">▶ &nbsp;START THE CLIMB</button>
+    <p class="keys">Mouse or keys 1–8 to play · Space = end turn · H = help · M = mute · R = restart</p>
   </div>
 
-  <!-- Win / loss overlay -->
+  <!-- Reward overlay: the win screen between Wardens -->
+  <div id="reward-screen" class="overlay hidden">
+    <div id="reward-icon">🏮</div>
+    <h1 id="reward-title">WARDEN FALLEN!</h1>
+    <p id="reward-sub"></p>
+    <div id="reward-stats" class="stat-strip"></div>
+    <div class="reward-prompt">CHOOSE 1 REWARD — it joins your deck for the road ahead</div>
+    <div id="reward-choices"></div>
+    <p class="keys">Click a reward, or press 1–3</p>
+  </div>
+
+  <!-- Final win / loss overlay -->
   <div id="end-screen" class="overlay hidden">
     <div id="end-icon">🏮</div>
-    <h1 id="end-title">THE LANTERN IS YOURS</h1>
-    <p id="end-sub">The Warden bows and the road lights up.</p>
-    <div id="end-stats"></div>
-    <button id="again-btn">↻ &nbsp;DUEL AGAIN</button>
+    <h1 id="end-title">THE LAST LANTERN IS YOURS</h1>
+    <p id="end-sub"></p>
+    <div id="end-stats" class="stat-strip"></div>
+    <div id="end-relics"></div>
+    <button id="again-btn">↻ &nbsp;CLIMB AGAIN</button>
     <p class="keys">Press R to restart</p>
+  </div>
+
+  <!-- Help overlay -->
+  <div id="help-screen" class="overlay hidden">
+    <h1 class="help-h1">HOW TO PLAY</h1>
+    <div id="help-grid">
+      <div><b>THE ROAD</b><p>Five Wardens guard the Emberfall road. Beat one, draft 1 of 3 rewards (a card, a relic, or rest), then face the next. Your life and deck carry over; you mend 50% of your wounds between duels.</p></div>
+      <div><b>YOUR TURN</b><p>Energy refills and grows to 7. Click a card or press its number key. Space ends your turn. Shield fades at the start of your next turn, so guard the turn the strike lands.</p></div>
+      <div><b>READ THE INTENT</b><p>The Warden plans in the open: every card it will play is shown face-up, in order. If it intends 9 damage and you hold a Guard 7, you know exactly what to do.</p></div>
+      <div><b>LANTERN COMBOS</b><p>Two cards of one lantern in a turn: SURGE (+2). Three: KINDLED (+6 and draw). The bonus strengthens the card that triggers it — even a Guard or a heal.</p></div>
+      <div><b>STATUS EFFECTS</b><p>🔥 Burn ticks at turn start, then fades. 🎯 Vulnerable: next strike +4. 💨 Weak: next strike −3. 🌵 Thorns bites attackers back. 💪 Strength adds to every strike.</p></div>
+      <div><b>WARDEN PASSIVES</b><p>Each Warden bends a rule — Bram burns, Sella draws deep, Rootmother wears Thorns, Vex plays four cards, the Grand Warden grows stronger. The rule is written under their name.</p></div>
+    </div>
+    <button id="help-close">CLOSE (H)</button>
   </div>
 </div>
 <p id="status" role="status" aria-live="polite"></p>
