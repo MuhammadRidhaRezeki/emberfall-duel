@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Duel — Cards of the Four Lanterns</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="stage" aria-label="Emberfall Duel card game">
+  <div id="table-glow"></div>
+
+  <!-- Opponent bar -->
+  <header id="warden-bar" class="bar">
+    <div class="portrait warden-portrait"><span class="lantern">✦</span></div>
+    <div class="bar-info">
+      <div class="bar-name">THE WARDEN <span class="bar-sub">keeper of the last lantern</span></div>
+      <div class="life-track"><div id="warden-life-fill" class="life-fill enemy"></div>
+        <span id="warden-life-text" class="life-text">24 / 24</span></div>
+    </div>
+    <div id="warden-shield" class="shield-badge hidden">🛡 <b>0</b></div>
+    <div class="deck-count" title="Warden deck">🂠 <span id="warden-deck">18</span></div>
+    <div id="intent-panel">
+      <div class="intent-label">⚠ WARDEN INTENDS</div>
+      <div id="intent-card"></div>
+      <div id="intent-note">Guard to block it</div>
+    </div>
+  </header>
+
+  <div id="warden-hand" class="hand-row"></div>
+
+  <!-- Centre of the table -->
+  <div id="centre">
+    <div id="turn-banner">TURN 1 — YOUR MOVE</div>
+    <div id="played-slot"></div>
+    <div id="combo-banner" class="hidden"></div>
+    <div id="floaters"></div>
+  </div>
+
+  <!-- Player bar -->
+  <footer id="player-bar" class="bar">
+    <div class="portrait player-portrait"><span class="lantern">▲</span></div>
+    <div class="bar-info">
+      <div class="bar-name">YOU <span class="bar-sub">the lantern-bearer</span></div>
+      <div class="life-track"><div id="player-life-fill" class="life-fill hero"></div>
+        <span id="player-life-text" class="life-text">24 / 24</span></div>
+    </div>
+    <div id="player-shield" class="shield-badge hidden">🛡 <b>0</b></div>
+    <div id="energy-box">
+      <div class="energy-label">ENERGY</div>
+      <div id="energy-pips"></div>
+    </div>
+    <div class="deck-count" title="Your deck">🂠 <span id="player-deck">18</span></div>
+    <button id="end-turn">END TURN ⏎</button>
+  </footer>
+
+  <div id="player-hand" class="hand-row"></div>
+  <div id="hint">Click a card (or press 1–5) to play it · Space ends your turn · Two cards of one lantern = SURGE +2 damage</div>
+
+  <!-- Title / help overlay -->
+  <div id="title-screen" class="overlay">
+    <div class="title-lanterns"><span class="t-ember">▲</span><span class="t-tide">●</span><span class="t-thorn">◆</span><span class="t-gale">✦</span></div>
+    <h1>EMBERFALL<br>DUEL</h1>
+    <p class="tagline">Cards of the Four Lanterns — outplay the Warden, snuff his light.</p>
+    <div id="title-fan"></div>
+    <div class="howto">
+      <div><b>1 · STRIKE</b><span>Spend energy to hit the Warden. Bring his life 34 → 0 before yours (24) runs out.</span></div>
+      <div><b>2 · READ HIM</b><span>His next card is shown face-up. Play GUARD to block it.</span></div>
+      <div><b>3 · SURGE</b><span>Two cards of one lantern in a turn: +2 damage. Three: KINDLED +6 and draw.</span></div>
+    </div>
+    <button id="start-btn">▶ &nbsp;START THE DUEL</button>
+    <p class="keys">Mouse or keys 1–5 to play · Space = end turn · R = restart</p>
+  </div>
+
+  <!-- Win / loss overlay -->
+  <div id="end-screen" class="overlay hidden">
+    <div id="end-icon">🏮</div>
+    <h1 id="end-title">THE LANTERN IS YOURS</h1>
+    <p id="end-sub">The Warden bows and the road lights up.</p>
+    <div id="end-stats"></div>
+    <button id="again-btn">↻ &nbsp;DUEL AGAIN</button>
+    <p class="keys">Press R to restart</p>
+  </div>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
